@@ -35,6 +35,8 @@
             button1 = new Button();
             label3 = new Label();
             textBox2 = new TextBox();
+            comboBox2 = new ComboBox();
+            label4 = new Label();
             SuspendLayout();
             // 
             // comboBox1
@@ -45,6 +47,7 @@
             comboBox1.Name = "comboBox1";
             comboBox1.Size = new Size(151, 28);
             comboBox1.TabIndex = 0;
+            comboBox1.SelectedIndexChanged += comboBox1_SelectedIndexChanged;
             // 
             // label1
             // 
@@ -61,6 +64,7 @@
             textBox1.Name = "textBox1";
             textBox1.Size = new Size(252, 27);
             textBox1.TabIndex = 2;
+            textBox1.TextChanged += textBox1_TextChanged;
             // 
             // label2
             // 
@@ -79,6 +83,7 @@
             button1.TabIndex = 4;
             button1.Text = "Convert";
             button1.UseVisualStyleBackColor = true;
+            button1.Click += button1_Click;
             // 
             // label3
             // 
@@ -96,12 +101,34 @@
             textBox2.ReadOnly = true;
             textBox2.Size = new Size(252, 27);
             textBox2.TabIndex = 6;
+            textBox2.TextChanged += textBox2_TextChanged;
+            // 
+            // comboBox2
+            // 
+            comboBox2.FormattingEnabled = true;
+            comboBox2.Items.AddRange(new object[] { "Celcius", "Fahrenheit", "Kelvin", "Reamur" });
+            comboBox2.Location = new Point(90, 197);
+            comboBox2.Name = "comboBox2";
+            comboBox2.Size = new Size(151, 28);
+            comboBox2.TabIndex = 7;
+            comboBox2.SelectedIndexChanged += comboBox2_SelectedIndexChanged;
+            // 
+            // label4
+            // 
+            label4.AutoSize = true;
+            label4.Location = new Point(90, 175);
+            label4.Name = "label4";
+            label4.Size = new Size(92, 20);
+            label4.TabIndex = 8;
+            label4.Text = "Satuan Akhir";
             // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(label4);
+            Controls.Add(comboBox2);
             Controls.Add(textBox2);
             Controls.Add(label3);
             Controls.Add(button1);
@@ -125,5 +152,7 @@
         private Button button1;
         private Label label3;
         private TextBox textBox2;
+        private ComboBox comboBox2;
+        private Label label4;
     }
 }
